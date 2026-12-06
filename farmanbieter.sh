@@ -3,6 +3,16 @@
 # farmanbieter — CulhwchFarm (flag farm) deploy script
 # by yuyu from 893crew
 #
+# Bash-only features are used below ([[ ]], &>, pipefail), so if this script was
+# started by a POSIX shell (sh/dash/busybox) re-exec it under bash instead of
+# dying on the first bashism.
+if [ -z "${BASH_VERSION:-}" ]; then
+    if [ -f "${0:-}" ] && command -v bash >/dev/null 2>&1; then
+        exec bash "$0" "$@"
+    fi
+    echo "farmanbieter.sh: bash is required - run it with: bash farmanbieter.sh" >&2
+    exit 1
+fi
 set -euo pipefail
 
 #~WELCOME MESSAGE~
